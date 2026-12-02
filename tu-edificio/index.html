@@ -1,0 +1,274 @@
+<title>Tu app es un edificio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Serie de 11 posts que explica cómo publicar y cuidar una app usando la analogía de un edificio.">
+<meta name="theme-color" content="#1f4e4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: guía educativa para gente fuera del área informática
+   IDEA el mismo edificio de las láminas: cada ventana es un post
+   PICTURE fachada SVG con 11 ventanas/puertas numeradas que llevan a cada post
+   COLOUR cielo claro, crema de muros, teal #1f4e4a, terracota, dorado
+   TYPE Fredoka (letras redondeadas como los títulos de las láminas) + Nunito
+   LAYOUT laptop: título e índice a la izquierda, edificio a la derecha; teléfono: título, edificio, índice */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0f1d1c);--ink:light-dark(#1d2423,#f3ecdd);--mute:light-dark(#55605e,#b8c2bf);--sky:light-dark(#cfe8f6,#13302e);--teal:light-dark(#1f4e4a,#6fc7b8);--teal2:#1a7a6d;--terra:#c25a3a;--gold:#d9a521;--card:light-dark(#f6eedc,#172928);--line:light-dark(#e3d7bd,#2a4240)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;color:var(--teal);margin:0}
+a{color:var(--teal)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--sky);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px));padding-bottom:0}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font-size:clamp(36px,5.4vw,60px)}
+.intro{font-size:18px;max-width:34em;margin:14px 0 22px}
+.toc{list-style:none;padding:0;margin:0 0 clamp(24px,4vw,48px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.toc a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);padding:7px 8px;border-radius:10px}
+.toc a:hover,.toc a:focus-visible{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.toc b{font:600 22px Fredoka,sans-serif;color:var(--terra);width:1.4em;text-align:right;flex:none}
+.toc span{font-weight:800;line-height:1.25}
+.toc small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.bldg{width:100%;max-width:470px;justify-self:center;display:block}
+.bldg a .w{fill:#f6d77a;stroke:#1f4e4a;stroke-width:5;transition:fill .15s}
+.bldg a:hover .w,.bldg a:focus-visible .w{fill:#ffe9a8}
+.bldg a text{font:600 26px Fredoka,sans-serif;fill:#1f4e4a;text-anchor:middle;pointer-events:none}
+.bldg a:focus-visible{outline:none}
+.bldg a:focus-visible .w{stroke:var(--terra)}
+#install{font:800 16px Nunito,sans-serif;background:var(--teal2);color:#fff;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;margin:0 0 20px}
+.post{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,.8fr);gap:clamp(16px,3vw,44px);border-top:1px solid var(--line);scroll-margin-top:0}
+.num{font:600 clamp(56px,7vw,96px)/.9 Fredoka,sans-serif;color:var(--terra);text-align:right}
+.topic{margin:0 0 6px;color:var(--mute);font-weight:700}
+h2{font-size:clamp(32px,4vw,46px)}
+.lead{font:600 22px/1.3 Fredoka,Nunito,sans-serif;color:var(--ink);margin:12px 0 20px}
+.txt p,.txt li{max-width:38em}
+.txt strong{color:var(--teal)}
+code{font:15px ui-monospace,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.ask{background:var(--card);border-left:5px solid var(--gold);padding:14px 18px;border-radius:0 12px 12px 0;font-weight:700}
+.nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700;margin-top:22px}
+figure{margin:0;position:sticky;top:20px;align-self:start}
+figure img{display:block;width:100%;height:auto;border-radius:18px;border:4px solid var(--teal)}
+footer{text-align:center;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+footer p{margin:6px 0}
+@media(max-width:900px){.post{grid-template-columns:minmax(0,1fr)}.num{text-align:left;font-size:56px}figure{position:static;max-width:520px}.txt{order:2}figure{order:1}.num{order:0}}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}.bldg{order:2;max-width:360px}.toc{grid-template-columns:minmax(0,1fr)}.hero-txt{display:contents}.hero-txt>*{order:1}.toc{order:3;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bldg a .w{transition:none}}
+</style>
+
+<header class="band hero" id="edificio">
+<div class="hero-in">
+<div class="hero-txt">
+<h1>Tu app es un edificio</h1>
+<p class="intro">Once posts para entender qué hay detrás de publicar una app, sin ser del área: el candado, el portero, las llaves, la bodega y todo lo que cuida a tus visitantes. Toca una ventana del edificio o elige un tema.</p>
+<button id="install" hidden>Instalar en este dispositivo</button>
+<ol class="toc">
+<li><a href="#p01"><b>1</b><span>El candado<small>HTTPS, llaves y certificados</small></span></a></li>
+<li><a href="#p02"><b>2</b><span>El portero<small>Nginx, Caddy y Let&#x27;s Encrypt</small></span></a></li>
+<li><a href="#p03"><b>3</b><span>La dirección<small>Dominio y DNS</small></span></a></li>
+<li><a href="#p04"><b>4</b><span>Puertas y ventanas<small>Puertos y firewall</small></span></a></li>
+<li><a href="#p05"><b>5</b><span>Las llaves del conserje<small>SSH y pares de llaves</small></span></a></li>
+<li><a href="#p06"><b>6</b><span>La caja fuerte<small>API keys y variables de entorno</small></span></a></li>
+<li><a href="#p07"><b>7</b><span>La bodega<small>Base de datos y permisos</small></span></a></li>
+<li><a href="#p08"><b>8</b><span>El seguro<small>Respaldos</small></span></a></li>
+<li><a href="#p09"><b>9</b><span>Las cámaras<small>Logs y códigos de error</small></span></a></li>
+<li><a href="#p10"><b>10</b><span>Departamentos prefabricados<small>Docker y contenedores</small></span></a></li>
+<li><a href="#p11"><b>11</b><span>La sala de monitoreo<small>Métricas, umbrales y alarmas</small></span></a></li>
+</ol>
+</div>
+<svg class="bldg" viewBox="0 0 400 450" role="img" aria-label="Edificio con 11 ventanas numeradas, una por post">
+<path d="M40 92 L70 52 H330 L360 92Z" fill="#c25a3a" stroke="#1f2a29" stroke-width="4" stroke-linejoin="round"/>
+<path d="M120 52 l14 -22 h32 l14 22Z M220 52 l14 -22 h32 l14 22Z" fill="#c25a3a" stroke="#1f2a29" stroke-width="4" stroke-linejoin="round"/>
+<rect x="60" y="92" width="280" height="246" fill="#f4e5c3" stroke="#1f2a29" stroke-width="4"/>
+<rect x="24" y="338" width="352" height="92" fill="#ecd8ad" stroke="#1f2a29" stroke-width="4"/>
+<path d="M50 338 H350 V356 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0 q-12 12 -25 0Z" fill="#1a7a6d" stroke="#1f2a29" stroke-width="4" stroke-linejoin="round"/>
+<rect x="50" y="370" width="52" height="60" fill="#6b7472" stroke="#1f2a29" stroke-width="4"/>
+<rect x="0" y="430" width="400" height="20" fill="#d9c9a3"/>
+<a href="#p09" aria-label="9: Las cámaras"><rect class="w" x="92" y="108" width="56" height="58" rx="3"/><text x="120" y="146">9</text></a>
+<a href="#p10" aria-label="10: Departamentos prefabricados"><rect class="w" x="172" y="108" width="56" height="58" rx="3"/><text x="200" y="146">10</text></a>
+<a href="#p11" aria-label="11: La sala de monitoreo"><rect class="w" x="252" y="108" width="56" height="58" rx="3"/><text x="280" y="146">11</text></a>
+<a href="#p06" aria-label="6: La caja fuerte"><rect class="w" x="92" y="186" width="56" height="58" rx="3"/><text x="120" y="224">6</text></a>
+<a href="#p07" aria-label="7: La bodega"><rect class="w" x="172" y="186" width="56" height="58" rx="3"/><text x="200" y="224">7</text></a>
+<a href="#p08" aria-label="8: El seguro"><rect class="w" x="252" y="186" width="56" height="58" rx="3"/><text x="280" y="224">8</text></a>
+<a href="#p03" aria-label="3: La dirección"><rect class="w" x="92" y="264" width="56" height="58" rx="3"/><text x="120" y="302">3</text></a>
+<a href="#p04" aria-label="4: Puertas y ventanas"><rect class="w" x="172" y="264" width="56" height="58" rx="3"/><text x="200" y="302">4</text></a>
+<a href="#p05" aria-label="5: Las llaves del conserje"><rect class="w" x="252" y="264" width="56" height="58" rx="3"/><text x="280" y="302">5</text></a>
+<a href="#p02" aria-label="2: El portero"><rect class="w" x="164" y="368" width="72" height="62"/><text x="200" y="408">2</text></a>
+<a href="#p01" aria-label="1: El candado"><path class="w" d="M290 430 V392 a28 28 0 0 1 56 0 V430Z" style="fill:#1a7a6d"/><rect x="306" y="398" width="24" height="18" rx="3" fill="#d9a521" stroke="#1f2a29" stroke-width="3"/><path d="M311 398 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="#1f2a29" stroke-width="3"/><text x="318" y="388" style="fill:#fff">1</text></a>
+</svg>
+</div>
+</header>
+
+<main>
+<article class="post band" id="p01">
+<div class="num" aria-hidden="true">1</div>
+<div class="txt"><p class="topic">HTTPS, llaves y certificados</p><h2>El candado</h2><p class="lead">Te has fijado en el candadito que aparece al lado de la dirección de una página web?</p>
+<p>Ese candado significa que lo que escribes en esa página, como tu clave del banco, tu tarjeta o un mensaje, viaja "encerrado en una caja fuerte" que nadie en el camino puede abrir.</p>
+<p>¿Cómo funciona? Con un sistema de dos llaves:</p>
+<ul>
+<li>🔑 <strong>Una llave pública</strong>, que el sitio le entrega a todo el mundo. Sirve para cerrar la caja.</li>
+<li>🗝️ <strong>Una llave privada</strong>, que solo guarda el sitio. Es la única que puede abrirla.</li>
+</ul>
+<p>Así, cualquiera puede mandarle información segura al sitio, pero solo el sitio puede leerla.</p>
+<p>¿Y cómo sabes que el sitio es quien dice ser? Por su <strong>certificado digital</strong>, que es como un carnet de identidad verificado por una entidad confiable. Si el certificado no es válido, el navegador te avisa con una alerta roja. ¡Hazle caso!</p>
+<p>🤖 <strong>¿Y qué tiene que ver con la IA?</strong> Cada vez que le preguntas algo a ChatGPT, Gemini o Claude, tu pregunta viaja protegida de esta misma forma. La seguridad es la base que hace posible que confiemos en estas herramientas.</p>
+<p>✅ <strong>Tres consejos simples:</strong></p>
+<ol>
+<li>Antes de escribir datos personales, revisa que esté el candado.</li>
+<li>Si el navegador te muestra una advertencia de seguridad, no sigas.</li>
+<li>Nunca compartas tus contraseñas ni claves, ni siquiera con una IA.</li>
+</ol>
+<p class="ask">¿Sabías qué significaba el candadito?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p02">Siguiente: El portero</a></p></div>
+<figure><img src="img/01.webp" width="900" height="900" loading="lazy" alt="Ilustración: El candado"></figure>
+</article>
+<article class="post band" id="p02">
+<div class="num" aria-hidden="true">2</div>
+<div class="txt"><p class="topic">Nginx, Caddy y Let&#x27;s Encrypt</p><h2>El portero</h2><p class="lead">Tu app es un edificio. ¿Quién cuida la puerta?</p>
+<p>Cuando publicas una app en un <strong>VPS</strong> (un computador arrendado en internet, prendido todo el día), es como tener un edificio con tu app viviendo adentro. Los visitantes llegan desde la calle, y alguien tiene que recibirlos.</p>
+<p>🧍‍♂️ <strong>El portero (Nginx o Caddy).</strong> Nadie entra directo a los departamentos: todos pasan primero por la conserjería. El portero recibe a cada visitante y lo lleva al departamento correcto, que es tu app.</p>
+<p>🪪 <strong>El certificado es la placa oficial del edificio.</strong> Cuando alguien llega, quiere saber que está en el edificio correcto y no en uno falso. Por eso el portero muestra un certificado firmado por una entidad confiable, como Let's Encrypt, que lo entrega gratis. Tiene que estar a nombre de la dirección del edificio (tu dominio, por ejemplo miapp.cl).</p>
+<p>🔐 <strong>El candado es el pasillo privado.</strong> Una vez verificado, el visitante y el portero hablan por un pasillo cerrado. Lo que el visitante trae, como su contraseña o sus datos, nadie de la calle lo puede ver.</p>
+<p>🗝️ <strong>La llave maestra (la llave privada).</strong> La guarda solo el portero, en la conserjería. Si alguien la copia, puede hacerse pasar por tu edificio. Por eso nunca se sube a GitHub, no se manda por WhatsApp y no se pega en un chat con una IA.</p>
+<p>📅 <strong>La placa vence.</strong> Los certificados de Let's Encrypt duran 90 días. Con Certbot, el portero la renueva solo antes de que venza. Si se vence, los visitantes ven el cartel rojo de "Sitio no seguro" y se van.</p>
+<p>🚪 <strong>Una sola puerta.</strong> Si alguien llega por la entrada sin candado (http), el portero lo manda amablemente a la entrada segura (https).</p>
+<p>🤖 <strong>Si programas con IA:</strong> pídele a tu asistente que te ayude a contratar y configurar al portero, pero revisa lo que propone. La IA te ahorra tiempo, y la seguridad de tus visitantes sigue siendo tu responsabilidad.</p>
+<p class="ask">¿Tu edificio ya tiene portero?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p03">Siguiente: La dirección</a></p></div>
+<figure><img src="img/02.webp" width="900" height="900" loading="lazy" alt="Ilustración: El portero"></figure>
+</article>
+<article class="post band" id="p03">
+<div class="num" aria-hidden="true">3</div>
+<div class="txt"><p class="topic">Dominio y DNS</p><h2>La dirección</h2><p class="lead">Tu edificio ya tiene portero. ¿Y cómo llegan los visitantes?</p>
+<p>En internet, cada computador tiene un número, como el 185.12.45.10. Es difícil de recordar, igual que si tu edificio se identificara solo con una coordenada. Por eso existe una <strong>dirección con nombre</strong>: el dominio, por ejemplo miapp.cl.</p>
+<p>🪧 <strong>El dominio es el letrero de la calle.</strong> Es el nombre fácil que la gente escribe en el navegador. Tú lo registras para que nadie más lo use, igual que reservar la dirección oficial de tu edificio.</p>
+<p>📒 <strong>El DNS es la guía de internet.</strong> Cuando alguien escribe miapp.cl, el navegador todavía no sabe el camino. Pregunta al DNS: "¿en qué número está este edificio?". El DNS responde con la dirección real (la IP) y recién ahí el visitante llega a tu puerta.</p>
+<p>✍️ <strong>Tú decides a qué número apunta el letrero.</strong> Si mudas tu app a otro computador, no cambias el nombre: solo actualizas la guía para que miapp.cl apunte al nuevo número. Los visitantes siguen llegando igual.</p>
+<p>⚠️ <strong>Si la guía está mal, la gente se pierde.</strong> Un DNS mal configurado manda a tus visitantes a otro edificio, o a ninguno. El paso práctico, después de registrar el dominio, es crear el registro que lo une a la IP de tu VPS (casi siempre, un registro de tipo A).</p>
+<p>🤖 <strong>Si configuras el DNS con IA:</strong> pídele a tu asistente que te explique qué registro crear y a qué número debe apuntar, pero revisa los datos antes de guardar. Un dígito de más y tus visitantes tocan la puerta equivocada.</p>
+<p class="ask">¿Tu app ya tiene su propia dirección, o todavía la buscan por el número?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p04">Siguiente: Puertas y ventanas</a></p></div>
+<figure><img src="img/03.webp" width="900" height="900" loading="lazy" alt="Ilustración: La dirección"></figure>
+</article>
+<article class="post band" id="p04">
+<div class="num" aria-hidden="true">4</div>
+<div class="txt"><p class="topic">Puertos y firewall</p><h2>Puertas y ventanas</h2><p class="lead">Tu edificio tiene muchas puertas y ventanas. ¿Cuáles dejas abiertas?</p>
+<p>En un edificio real no dejas todas las ventanas abiertas a la calle. En tu app pasa lo mismo: cada <strong>puerto</strong> es una puerta o una ventana numerada. Por una entra el visitante a la página. Por otra entra el conserje con sus llaves. Por la de la bodega, donde están los datos, no debería entrar nadie desde afuera.</p>
+<p>🧱 <strong>El firewall es quien decide qué se abre y qué se cierra.</strong> Es como las rejas y los cerrojos del edificio: deja pasar solo lo necesario y bloquea el resto. Si una puerta no se usa, se cierra.</p>
+<p>✅ <strong>Puerto abierto:</strong> una puerta que alguien de la calle puede tocar. Déjala abierta solo si de verdad hace falta, por ejemplo la entrada principal para que lleguen los visitantes.</p>
+<p>🚫 <strong>Puerto cerrado:</strong> una ventana con el cerrojo echado. Aunque alguien la encuentre, no entra. Así evitas que un desconocido se cuele por una puerta que olvidaste.</p>
+<p>🛠️ <strong>La regla práctica es simple:</strong> abre lo mínimo. Si tu app es una página web, casi siempre basta con la entrada segura (https). La puerta del conserje (SSH) ábrela con cuidado, y la de la bodega (la base de datos) déjala cerrada a la calle: que solo se use desde adentro del edificio.</p>
+<p>🤖 <strong>Si pides ayuda a una IA para "hacer que funcione":</strong> no abras una puerta solo porque te lo sugirió. Pregúntale para qué sirve, quién debería poder usarla y cómo dejar el resto cerrado. La comodidad no vale una ventana abierta toda la noche.</p>
+<p class="ask">¿Revisaste alguna vez qué puertas de tu edificio están abiertas a la calle?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p05">Siguiente: Las llaves del conserje</a></p></div>
+<figure><img src="img/04.webp" width="900" height="900" loading="lazy" alt="Ilustración: Puertas y ventanas"></figure>
+</article>
+<article class="post band" id="p05">
+<div class="num" aria-hidden="true">5</div>
+<div class="txt"><p class="topic">SSH y pares de llaves</p><h2>Las llaves del conserje</h2><p class="lead">Tu edificio tiene una puerta de servicio. ¿Quién tiene la llave?</p>
+<p>Los visitantes entran por la puerta principal. Pero el conserje necesita otra entrada: la puerta de servicio, por donde llega a la sala de máquinas para arreglar cosas, instalar lo nuevo y revisar que todo funcione. En tu VPS, esa puerta se llama <strong>SSH</strong>: es la forma de entrar a tu servidor a dar instrucciones desde tu propio computador.</p>
+<p>🚪 <strong>SSH es la puerta de servicio con pasillo privado.</strong> Todo lo que el conserje dice y hace mientras está adentro viaja cifrado, igual que el candado del post 1. Nadie en la calle puede escuchar qué instrucciones da ni copiar lo que escribe. (Su primo antiguo, FTP, mandaba todo a la vista: mejor ni usarlo).</p>
+<p>🗒️ <strong>La contraseña es una llave fácil de copiar.</strong> Es como dejar la clave anotada en un papelito: alguien puede adivinarla o probar miles de combinaciones hasta acertar. Y hay robots en internet que se pasan el día tocando puertas de servicio para probar suerte.</p>
+<p>🗝️ <strong>La llave segura es un par de llaves SSH.</strong> En tu computador creas dos llaves: una privada, que nunca sale de tu casa, y una pública, que dejas instalada en la cerradura del edificio. Solo quien tenga la privada puede abrir. No hay nada que adivinar.</p>
+<p>🛠️ <strong>El paso práctico:</strong> crea tu par de llaves (con el comando <code>ssh-keygen</code>), copia la llave pública a tu VPS y prueba que puedes entrar con ella. Recién cuando funcione, apaga la entrada con contraseña. Así la puerta de servicio solo se abre con tu llave.</p>
+<p>🤖 <strong>Si configuras SSH con IA:</strong> tu asistente te puede guiar paso a paso, pero tu llave privada no se pega en el chat, no se sube a GitHub y no se manda por WhatsApp. Si alguna vez la compartiste, créala de nuevo. Una llave copiada es una llave perdida.</p>
+<p class="ask">¿Tu conserje todavía entra con contraseña o ya tiene su propia llave?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p06">Siguiente: La caja fuerte</a></p></div>
+<figure><img src="img/05.webp" width="900" height="900" loading="lazy" alt="Ilustración: Las llaves del conserje"></figure>
+</article>
+<article class="post band" id="p06">
+<div class="num" aria-hidden="true">6</div>
+<div class="txt"><p class="topic">API keys y variables de entorno</p><h2>La caja fuerte</h2><p class="lead">En tu edificio hay cosas que nadie debería ver. ¿Dónde las guardas?</p>
+<p>Tu app usa servicios externos: el que cobra con tarjeta, el que manda correos o el que conecta con una IA. Para usarlos, cada uno te entrega una <strong>API key</strong>, una clave secreta que dice "este edificio tiene permiso y paga la cuenta". Si alguien la roba, puede usar esos servicios a tu nombre... y tú pagas.</p>
+<p>🪟 <strong>El código es la vitrina.</strong> Todo lo que está en tu código puede terminar a la vista: en GitHub, en una copia que le pasaste a alguien o en la parte de la página que llega al navegador del visitante. Dejar una clave ahí es como pegarla en la vitrina que da a la calle.</p>
+<p>🗄️ <strong>Las variables de entorno son la caja fuerte.</strong> En vez de escribir la clave dentro del código, la guardas aparte, en un archivo especial (normalmente <code>.env</code>) o en el panel de tu hosting. Tu app la saca de la caja fuerte cuando la necesita, y el código solo dice "usa la clave que está guardada".</p>
+<p>⚠️ <strong>Ojo con lo que llega al navegador.</strong> Lo que se muestra en la pantalla del visitante es vitrina, aunque parezca escondido. En herramientas como Vite, las variables que empiezan con <code>VITE_</code> viajan al navegador y cualquiera puede leerlas. Las claves secretas se quedan solo en el servidor.</p>
+<p>🛠️ <strong>El paso práctico:</strong> crea tu archivo <code>.env</code> con las claves, agrega <code>.env</code> al archivo <code>.gitignore</code> para que nunca se suba a GitHub y deja un <code>.env.example</code> con los nombres pero sin los valores. Si una clave ya se filtró, no basta con borrarla: entra al servicio y genera una nueva.</p>
+<p>🤖 <strong>Si programas con IA:</strong> los asistentes a veces escriben la clave directo en el código "para que funcione rápido". Pídele siempre que use variables de entorno, y no le pegues tus claves reales en el chat: usa un texto de ejemplo como <code>TU_CLAVE_AQUI</code>.</p>
+<p class="ask">¿Tus claves están en la caja fuerte o todavía en la vitrina?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p07">Siguiente: La bodega</a></p></div>
+<figure><img src="img/06.webp" width="900" height="900" loading="lazy" alt="Ilustración: La caja fuerte"></figure>
+</article>
+<article class="post band" id="p07">
+<div class="num" aria-hidden="true">7</div>
+<div class="txt"><p class="topic">Base de datos y permisos</p><h2>La bodega</h2><p class="lead">Tu edificio guarda muchas cosas. ¿Dónde y cómo?</p>
+<p>Cada vez que alguien se registra, hace una compra o deja un comentario en tu app, ese dato tiene que quedar guardado en algún lado. Ese lugar es la <strong>base de datos</strong>: la bodega del edificio, con estantes ordenados donde cada caja tiene su etiqueta para encontrarla rápido.</p>
+<p>🗂️ <strong>Datos ordenados, no tirados.</strong> En la bodega no se amontona todo en el suelo: hay estantes para clientes, otros para pedidos, otros para productos. Una base de datos funciona igual, con tablas que son como estantes con cajones numerados.</p>
+<p>🚧 <strong>La bodega no tiene puerta a la calle.</strong> Los visitantes nunca bajan a la bodega: le piden algo al portero y tu app va a buscarlo por adentro. Por eso la base de datos debe estar cerrada al exterior, como vimos en el post 4, y solo tu app puede entrar.</p>
+<p>🪪 <strong>Cada uno con su credencial.</strong> Ni siquiera tu app debería tener la llave maestra de la bodega. Lo recomendable es crear un usuario especial para la app, con permiso solo para lo que necesita: leer y guardar en sus estantes, pero no borrar la bodega completa. Si alguien se cuela por tu app, no se lleva todo.</p>
+<p>🛠️ <strong>El paso práctico:</strong> cuando crees tu base de datos, crea también un usuario distinto al administrador, con una contraseña larga y solo los permisos necesarios. Esa contraseña va en la caja fuerte del post 6, nunca escrita en el código.</p>
+<p>🤖 <strong>Si trabajas con IA:</strong> no le pegues datos reales de tus clientes al chat para "que te ayude a revisarlos". Usa datos de ejemplo inventados. Y antes de ejecutar una instrucción que te propone y que borra o cambia muchas cosas, pregúntale qué hace exactamente y ten un respaldo a mano.</p>
+<p class="ask">¿Sabes quién tiene llave de la bodega de tu app?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p08">Siguiente: El seguro</a></p></div>
+<figure><img src="img/07.webp" width="900" height="900" loading="lazy" alt="Ilustración: La bodega"></figure>
+</article>
+<article class="post band" id="p08">
+<div class="num" aria-hidden="true">8</div>
+<div class="txt"><p class="topic">Respaldos</p><h2>El seguro</h2><p class="lead">Qué pasa si mañana se quema tu edificio?</p>
+<p>Nadie espera un incendio, pero todos los edificios tienen seguro. En tu app, el incendio puede ser un servidor que falla, un error que borra datos, una actualización que sale mal o alguien que se cuela. El seguro se llama <strong>respaldo</strong>: una copia de tu app y de tus datos para poder reconstruir todo.</p>
+<p>📜 <strong>El respaldo son los planos y el inventario.</strong> Con una copia de tu código, tu configuración y sobre todo tu base de datos, puedes levantar el edificio de nuevo, igual que antes. Sin respaldo, toca empezar desde cero.</p>
+<p>🏡 <strong>La copia no se guarda en el mismo edificio.</strong> Si el respaldo vive en el mismo servidor y ese servidor se quema, se pierden los dos. La copia tiene que estar en otro lugar: otro servicio de almacenamiento, otro proveedor o tu computador.</p>
+<p>🔁 <strong>Un seguro que nunca revisaste no sirve.</strong> Mucha gente descubre que su respaldo estaba incompleto justo el día que lo necesita. Por eso, de vez en cuando, hay que probar que se puede restaurar: levantar la copia en un lugar de prueba y ver que todo funciona.</p>
+<p>🛠️ <strong>El paso práctico:</strong> programa un respaldo automático de tu base de datos todos los días, envíalo fuera del servidor y guarda varias versiones (por ejemplo, las últimas 7). Y antes de cualquier cambio grande, saca una copia a mano. Una regla fácil de recordar: 3 copias, en 2 lugares distintos, 1 fuera de casa.</p>
+<p>🤖 <strong>Si actualizas con IA:</strong> antes de pedirle a tu asistente un cambio grande en tu app o tu base de datos, saca un respaldo. La IA se equivoca con mucha seguridad, y el respaldo es lo que te permite volver atrás sin drama.</p>
+<p class="ask">¿Cuándo fue la última vez que probaste tu seguro?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p09">Siguiente: Las cámaras</a></p></div>
+<figure><img src="img/08.webp" width="900" height="900" loading="lazy" alt="Ilustración: El seguro"></figure>
+</article>
+<article class="post band" id="p09">
+<div class="num" aria-hidden="true">9</div>
+<div class="txt"><p class="topic">Logs y códigos de error</p><h2>Las cámaras</h2><p class="lead">Algo pasó en tu edificio anoche. ¿Cómo lo sabes?</p>
+<p>En un edificio con cámaras y un libro de novedades, el conserje puede revisar quién entró, a qué hora y qué pasó. En tu app eso se llama <strong>logs</strong> (el registro de todo lo que ocurre) y <strong>monitoreo</strong> (alguien mirando que todo funcione y avisando cuando no).</p>
+<p>📒 <strong>Los logs son el libro de novedades.</strong> Cada visita, cada error y cada intento raro queda anotado con fecha y hora. Cuando algo falla, lo primero es abrir el libro y buscar la última anotación antes del problema.</p>
+<p>🖥️ <strong>El monitoreo es la pantalla de cámaras.</strong> No basta con anotar: alguien tiene que mirar. Herramientas sencillas revisan cada pocos minutos si tu app responde. Así te enteras tú antes que tus visitantes.</p>
+<p>🚨 <strong>Las alertas son el timbre de emergencia.</strong> Si la app se cae, se llena el disco o alguien intenta entrar mil veces, te llega un aviso al correo o al celular. Mejor un timbre que suena de más que un problema que nadie ve.</p>
+<p>🔢 <strong>Aprende a leer los avisos más comunes.</strong> Un <strong>404</strong> es "esa puerta no existe": el visitante pidió una página que no está. Un <strong>403</strong> es "no tiene permiso para entrar". Un <strong>500</strong> es "algo se rompió adentro de un departamento": falló tu app. Y un <strong>502</strong> es "el portero tocó el timbre y nadie contestó": tu app está apagada o no responde.</p>
+<p>🛠️ <strong>El paso práctico:</strong> activa un monitor gratuito que revise tu página cada 5 minutos y te avise por correo si se cae. Y cuando algo falle, revisa los logs de tu portero (Nginx o Caddy) y de tu app antes de cambiar nada.</p>
+<p>🤖 <strong>Si depuras con IA:</strong> copia el mensaje de error del log y pídele a tu asistente que te explique qué significa, pero antes borra lo sensible: contraseñas, claves, correos o datos de tus clientes. El libro de novedades también guarda secretos.</p>
+<p class="ask">¿Tu edificio ya tiene cámaras, o te enteras de los problemas cuando te avisa un cliente?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p10">Siguiente: Departamentos prefabricados</a></p></div>
+<figure><img src="img/09.webp" width="900" height="900" loading="lazy" alt="Ilustración: Las cámaras"></figure>
+</article>
+<article class="post band" id="p10">
+<div class="num" aria-hidden="true">10</div>
+<div class="txt"><p class="topic">Docker y contenedores</p><h2>Departamentos prefabricados</h2><p class="lead">Y si tu departamento viniera listo para instalar en cualquier edificio?</p>
+<p>Imagina un departamento prefabricado: viene armado de fábrica, con los muebles, la luz y el agua conectados. Lo subes a un camión, lo dejas en cualquier edificio y funciona igual. Eso es <strong>Docker</strong>: tu app empaquetada con todo lo que necesita para funcionar, en una caja que se puede mover.</p>
+<p>📦 <strong>La caja trae todo adentro.</strong> Tu app necesita ciertos programas y versiones para funcionar. Sin Docker, hay que instalarlos a mano en cada servidor, y siempre falta algo. Con Docker, todo viaja junto en un <strong>contenedor</strong>, como el departamento que llega amoblado.</p>
+<p>🚚 <strong>La mudanza se vuelve fácil.</strong> Se acabó el clásico "en mi computador funcionaba". La misma caja que probaste en tu casa es la que se instala en tu VPS. Si cambias de proveedor, subes la caja al camión y listo.</p>
+<p>🏢 <strong>Cada departamento, separado.</strong> En el mismo edificio pueden vivir varias apps, cada una en su contenedor, sin pisarse. Si una tiene un problema, no se lleva a las demás.</p>
+<p>📋 <strong>El plano de fábrica.</strong> Cada caja se construye siguiendo una receta llamada <code>Dockerfile</code>, y si tu app usa varias cajas (por ejemplo, la app y su bodega de datos), un archivo <code>docker-compose.yml</code> las conecta. El paso práctico: instala Docker en tu computador, pídele a tu asistente un Dockerfile para tu app y pruébalo en tu casa antes de llevarlo al edificio.</p>
+<p>🤖 <strong>Si armas contenedores con IA:</strong> revisa que tus claves no queden metidas dentro de la caja (van en la caja fuerte del post 6) y que la bodega no quede con una puerta abierta a la calle (post 4). Un departamento prefabricado también necesita cerrojos.</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a> <a href="#p11">Siguiente: La sala de monitoreo</a></p></div>
+<figure><img src="img/10.webp" width="900" height="900" loading="lazy" alt="Ilustración: Departamentos prefabricados"></figure>
+</article>
+<article class="post band" id="p11">
+<div class="num" aria-hidden="true">11</div>
+<div class="txt"><p class="topic">Métricas, umbrales y alarmas</p><h2>La sala de monitoreo</h2><p class="lead">Quién vigila tu edificio sin tener que recorrerlo piso por piso?</p>
+<p>En un edificio grande, el conserje no necesita subir y bajar escaleras todo el día para saber si algo anda mal. Tiene una <strong>sala de monitoreo</strong>: una pieza con un tablero y pantallas que le muestran, desde un solo lugar, cómo está cada parte del edificio. En tu app, el monitoreo funciona igual: una pantalla donde ves si todo está en pie y que te avisa apenas algo falla.</p>
+<p>🖥️ <strong>El tablero muestra los signos vitales.</strong> Desde la sala, el conserje ve si la puerta de entrada abre (si tu app responde desde afuera, el <strong>uptime</strong>), cuánto tarda el ascensor (el <strong>tiempo de respuesta</strong>), si el calderín se calienta de más (la <strong>CPU</strong> y la memoria del servidor) y si la bodega se está llenando (el espacio en disco). Esas cifras se llaman <strong>métricas</strong>.</p>
+<p>🚨 <strong>Las alarmas avisan si algo se rompe.</strong> En la pared de la sala hay una alarma por cada sistema. Si el ascensor se detiene, si el calderín falla o si alguien fuerza una puerta, la luz roja se prende y suena una sirena. El conserje no tiene que descubrir el problema por casualidad: la alarma se lo dice.</p>
+<p>🌡️ <strong>Algunas alarmas suenan antes de que algo se rompa.</strong> Si la bodega llega al 80 por ciento o el ascensor empieza a andar lento, la luz se pone amarilla. Eso es un <strong>umbral</strong>: un límite que tú eliges para que te avisen a tiempo, cuando todavía se puede arreglar.</p>
+<p>🛠️ <strong>El paso práctico:</strong> arma una sala de monitoreo sencilla para tu app (hay herramientas gratuitas) con cuatro números: si está en pie, cuánto tarda en responder, cuánto disco queda y cuánta memoria se usa. Configura una alarma para cuando se caiga y otra, anticipada, cuando el disco pase del 80 por ciento. Haz que te lleguen al correo o al celular.</p>
+<p>🤖 <strong>Si revisas las alarmas con IA:</strong> copia el aviso o los números y pídele a tu asistente que te explique qué significa y qué revisar primero. Antes borra claves, direcciones internas y datos de tus visitantes.</p>
+<p class="ask">¿Tu app ya tiene su sala de monitoreo, o te enteras de los problemas cuando te avisa un vecino?</p>
+<p class="nav"><a href="#edificio">Volver al edificio</a></p></div>
+<figure><img src="img/11.webp" width="900" height="900" loading="lazy" alt="Ilustración: La sala de monitoreo"></figure>
+</article>
+</main>
+
+<footer class="band">
+<p>Para instalarla: en el celular, abre el menú del navegador y elige «Agregar a pantalla de inicio». Funciona sin conexión una vez abierta.</p>
+<p>Sitio por <a href="https://lacuevadeloso.cl">La Cueva del Oso</a> · Francisco Velásquez · <a href="mailto:francisco.velasquez@lacuevadeloso.cl">francisco.velasquez@lacuevadeloso.cl</a></p>
+</footer>
+
+<script>
+{
+  const btn = document.getElementById('install');
+  let ev = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; btn.hidden = false; });
+  btn.addEventListener('click', async () => { if (!ev) return; ev.prompt(); await ev.userChoice; ev = null; btn.hidden = true; });
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+}
+</script>
